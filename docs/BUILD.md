@@ -16,7 +16,7 @@ release/                     GitHub 分片合并与解压工具
 requirements-dev.txt         开发依赖版本
 ```
 
-Git 仓库不保存大型模型、Ollama/Python 便携运行文件、账号配置、密钥、作答记录或运行日志。GitHub 自动生成的源码 ZIP 因此不能直接作为完整便携包运行。
+Git 仓库不保存大型模型、完整 Ollama 运行文件、账号配置、密钥、作答记录或运行日志。`release/bootstrap-v1.0.0.zip` 是约 14MB 的固定小文件种子，包含嵌入式 Python 等精确原始文件，供 GitHub 构建服务器补齐官方大文件并复现原 ZIP；它不能单独运行。GitHub 自动生成的源码 ZIP 不能直接作为完整便携包运行。
 
 ## 开发环境
 

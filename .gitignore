@@ -20,6 +20,7 @@ task_history.sqlite3*
 /runtime/gateway/*
 !/runtime/gateway/test_*.py
 *.zip
+!/release/bootstrap-v1.0.0.zip
 *.part01
 *.part02
 *.exe
