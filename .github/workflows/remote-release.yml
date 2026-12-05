@@ -1,0 +1,53 @@
+name: Rebuild pinned Windows 4B release
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: LMEXF/cidaren-local-auto
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract verified small rebuild seed
+        shell: pwsh
+        run: |
+          if ((Get-FileHash -LiteralPath release/bootstrap-v1.0.0.zip -Algorithm SHA256).Hash -ne 'f98a202ae26cd03ad822d6cc26739b3e5f99753caa0d6307cf2bad7ed5720ecc') { throw 'Bootstrap SHA256 mismatch.' }
+          Expand-Archive -LiteralPath release/bootstrap-v1.0.0.zip -DestinationPath work
+      - name: Download official pinned assets and reproduce original ZIP
+        shell: pwsh
+        run: |
+          & .\work\Cidaren4B-Teacher-Windows-x64\runtime\python\python.exe -X utf8 -B -u .\packaging\github\rebuild_release.py --root .\work --output .\work\Cidaren4B-Teacher-Windows-x64.zip
+          if ($LASTEXITCODE -ne 0) { throw 'Rebuild failed; no model parts will be uploaded.' }
+      - name: Split verified ZIP and upload model parts
+        shell: pwsh
+        run: |
+          @'
+          import hashlib, json
+          from pathlib import Path
+          manifest = json.loads(Path('release/manifest.json').read_text(encoding='utf-8'))
+          with (Path('work') / manifest['zip']['name']).open('rb') as source:
+              for part in manifest['parts']:
+                  digest = hashlib.sha256()
+                  remaining = part['size']
+                  with Path(part['name']).open('wb') as output:
+                      while remaining:
+                          data = source.read(min(4 * 1024**2, remaining))
+                          assert data
+                          remaining -= len(data)
+                          digest.update(data)
+                          output.write(data)
+                  assert digest.hexdigest() == part['sha256']
+              assert not source.read(1)
+          print('Both release parts match the original SHA256 values.')
+          '@ | & .\work\Cidaren4B-Teacher-Windows-x64\runtime\python\python.exe -X utf8 -
+          if ($LASTEXITCODE -ne 0) { throw 'Part verification failed.' }
+          gh release upload v1.0.0 Cidaren4B-Teacher-Windows-x64.zip.part01 Cidaren4B-Teacher-Windows-x64.zip.part02 --clobber
+          if ($LASTEXITCODE -ne 0) { throw 'GitHub asset upload failed.' }
