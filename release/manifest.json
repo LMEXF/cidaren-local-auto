@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "zip": {
+    "name": "Cidaren4B-Teacher-Windows-x64.zip",
+    "size": 4095635067,
+    "sha256": "80ccd8a5ab2fee4fa92a38c3c25342baa88143c6a7e0c6214a3b341bf3a110ae"
+  },
+  "parts": [
+    {
+      "name": "Cidaren4B-Teacher-Windows-x64.zip.part01",
+      "size": 2100000000,
+      "sha256": "604541944f4772bf2adb72c48f33a312db7808bdbc79fc5b9bb9ee9319ff5d06"
+    },
+    {
+      "name": "Cidaren4B-Teacher-Windows-x64.zip.part02",
+      "size": 1995635067,
+      "sha256": "2ec7f7078f87c4cdde4d92e209ab9d50dc981f460be60999aff98816b890598b"
+    }
+  ]
+}

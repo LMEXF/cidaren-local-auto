@@ -1,0 +1,32 @@
+# Local state and credentials
+.env
+.env.*
+!.env.example
+api.key
+settings.env
+data/
+logs/
+*.log
+bank.json
+bank.json.*
+task_history.sqlite3*
+*.sqlite3
+*.db
+# Downloaded runtimes, models and release artifacts
+/dist/
+/models/
+/runtime/*
+!/runtime/gateway/
+/runtime/gateway/*
+!/runtime/gateway/test_*.py
+*.zip
+*.part01
+*.part02
+*.exe
+*.dll
+*.pyd
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
